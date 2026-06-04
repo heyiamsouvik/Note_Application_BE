@@ -20,8 +20,17 @@ app.use(
 );
 
 
+
 app.use("/api/auth", authRouter);
 app.use("/api/note", middleware, noteRouter);
+
+app.get("/",(req,res)=>{
+  res.json(
+    {
+    message: "hello world"
+  }
+  )
+})
 
 
 const PORT = process.env.PORT || 5000;
